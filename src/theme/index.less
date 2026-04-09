@@ -1,0 +1,74 @@
+/* 禁止随意在此文件中添加样式
+ * 此文件用于重置全局默认样式
+ */
+
+@import './variable.css';
+@import './antd.light-gold.less';
+@import './antd.light-blue.less';
+@import './antd.dark.less';
+@import './default.less';
+@import './default.light.less';
+@import './default.dark.less';
+@import './default.light-gold.less';
+@import './deprecated.less';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* 重置默认样式 */
+
+  /* 2024-12-26 v8 版本解决图表 Tooltip 容器会撑开页面导致滚动条出现的问题 */
+  body {
+    overflow: hidden;
+  }
+
+  html {
+    /* 不知道这个样式是用于什么，这里先暂时移过来 */
+    --slider-rail: linear-gradient(to right, #45d678 0, #45d678 100%);
+    /* 1rem = 16px */
+    font-size: 16px;
+  }
+
+  @font-face {
+    font-family: Monda-Regular;
+    src: url('../font/Monda-Regular.ttf');
+  }
+
+  @font-face {
+    font-family: codicon;
+    src: url('../font/codicon.ttf');
+  }
+}
+
+@layer utilities {
+
+  /* 给默认的 border 追加样式 */
+  .border {
+    border-style: solid !important;
+  }
+
+  .border-t {
+    border-top-style: solid !important;
+  }
+
+  .border-r {
+    border-right-style: solid !important;
+  }
+
+  .border-b {
+    border-bottom-style: solid !important;
+  }
+
+  .border-l {
+    border-left-style: solid !important;
+  }
+
+  .fc-border {
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-color: var(--fc-border-color) !important;
+  }
+}
